@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EmpaqueRosasApp.BonchePage"
+             Title="Bonche"
+             BackgroundColor="#FFFAFB">
+    <ScrollView>
+        <VerticalStackLayout Padding="25,15" Spacing="12">
+
+            <Label x:Name="lblTitulo" FontSize="24" FontAttributes="Bold"
+                   TextColor="#A8667A" HorizontalOptions="Center" />
+            <Label x:Name="lblCaja" FontSize="14" TextColor="#8C6B76" HorizontalOptions="Center" Margin="0,-8,0,0" />
+
+            <Label Text="Variedad" />
+            <Picker x:Name="VariedadPicker" Title="Seleccione una variedad"
+                    ItemDisplayBinding="{Binding NombreCompleto}"
+                    SelectedIndexChanged="VariedadPicker_SelectedIndexChanged" />
+            <Label x:Name="lblRango" FontSize="12" TextColor="#8C6B76" />
+
+            <Label Text="Bloque" />
+            <Entry x:Name="BloqueEntry" Placeholder="Ej: B-12" MaxLength="10" />
+
+            <Label Text="Cosechador" />
+            <Entry x:Name="CosechadorEntry" Placeholder="Ej: María Pérez" MaxLength="50" />
+
+            <Label Text="Longitud (cm)" />
+            <Entry x:Name="LongitudEntry" Placeholder="Ej: 60" Keyboard="Numeric"
+                   TextChanged="LongitudEntry_TextChanged" />
+
+            <Label Text="Tallos (automático)" />
+            <Label x:Name="lblTallos" FontSize="18" FontAttributes="Bold" TextColor="#C27A92" />
+
+            <HorizontalStackLayout Spacing="5">
+                <CheckBox x:Name="RechazadoCheck" Color="#C27A92" CheckedChanged="RechazadoCheck_CheckedChanged" />
+                <Label Text="Bonche rechazado" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="lblCausa" Text="Causa del rechazo" />
+            <Entry x:Name="CausaEntry" Placeholder="Ej: Botón maltratado, plaga" MaxLength="100" />
+
+            <Button x:Name="cmdGuardar" Text="Guardar" Clicked="cmdGuardar_Clicked" />
+            <Button x:Name="cmdEliminar" Text="Eliminar" Clicked="cmdEliminar_Clicked" BackgroundColor="#F9CFCF" />
+            <Button x:Name="cmdVolver" Text="Volver" Clicked="cmdVolver_Clicked"
+                    BackgroundColor="#DCC8EC" Margin="0,0,0,20" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

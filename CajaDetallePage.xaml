@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EmpaqueRosasApp.CajaDetallePage"
+             Title="Detalle de la caja"
+             BackgroundColor="#FFFAFB">
+    <ScrollView>
+        <VerticalStackLayout Padding="25,15" Spacing="12">
+
+            <Label x:Name="lblTitulo" FontSize="24" FontAttributes="Bold"
+                   TextColor="#A8667A" HorizontalOptions="Center" />
+            <Label x:Name="lblCliente" FontSize="15" TextColor="#8C6B76" HorizontalOptions="Center" Margin="0,-8,0,0" />
+            <Label x:Name="lblEstado" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label x:Name="lblMotivo" FontSize="12" TextColor="#8C6B76" HorizontalOptions="Center" />
+
+            <Border BackgroundColor="#FDF0F4" Stroke="#F6D5DF" StrokeShape="RoundRectangle 12" Padding="12">
+                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
+                    <Label Text="Bonches" FontSize="12" TextColor="#8C6B76" HorizontalOptions="Center" />
+                    <Label Grid.Column="1" Text="Tallos" FontSize="12" TextColor="#8C6B76" HorizontalOptions="Center" />
+                    <Label Grid.Column="2" Text="Variedades" FontSize="12" TextColor="#8C6B76" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" x:Name="lblBonches" FontSize="22" FontAttributes="Bold" TextColor="#C27A92" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" Grid.Column="1" x:Name="lblTallos" FontSize="22" FontAttributes="Bold" TextColor="#C27A92" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" Grid.Column="2" x:Name="lblVariedades" FontSize="22" FontAttributes="Bold" TextColor="#C27A92" HorizontalOptions="Center" />
+                </Grid>
+            </Border>
+            <Label x:Name="lblNombresVariedades" FontSize="12" TextColor="#8C6B76" HorizontalOptions="Center" />
+
+            <Label x:Name="lblLista" FontAttributes="Bold" TextColor="#A8667A" Margin="0,5,0,0" />
+            <CollectionView x:Name="BonchesCollectionView" SelectionMode="Single"
+                            SelectionChanged="BonchesCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,3" Padding="12,8" BackgroundColor="White" Stroke="#F6D5DF"
+                                StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                <Label Text="{Binding VariedadNombre}" FontAttributes="Bold" TextColor="#6B3A4A" />
+                                <Label Grid.Column="1" Text="{Binding Medidas}" FontAttributes="Bold" TextColor="#C27A92" />
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Detalle}" FontSize="12" TextColor="#8C6B76" />
+                                <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding EstadoTexto}" FontSize="12"
+                                       TextColor="{Binding EstadoColor}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdAgregar" Text="Agregar bonche" Clicked="cmdAgregar_Clicked" />
+            <Button x:Name="cmdCerrar" Text="Cerrar caja" Clicked="cmdCerrar_Clicked" BackgroundColor="#F9CFCF" />
+            <Button x:Name="cmdReabrir" Text="Reabrir caja" Clicked="cmdReabrir_Clicked" BackgroundColor="#F9CFCF" />
+            <Button x:Name="cmdVolver" Text="Volver" Clicked="cmdVolver_Clicked"
+                    BackgroundColor="#DCC8EC" Margin="0,0,0,20" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

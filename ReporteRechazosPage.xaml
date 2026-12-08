@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EmpaqueRosasApp.ReporteRechazosPage"
+             Title="Reporte de rechazos"
+             BackgroundColor="#FFFAFB">
+    <ScrollView>
+        <VerticalStackLayout Padding="25,15" Spacing="12">
+
+            <Label Text="Reporte de rechazos" FontSize="24" FontAttributes="Bold"
+                   TextColor="#A8667A" HorizontalOptions="Center" />
+
+            <Border BackgroundColor="#FDF0F4" Stroke="#F6D5DF" StrokeShape="RoundRectangle 12" Padding="12">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+                    <Label Text="Bonches rechazados" FontSize="12" TextColor="#8C6B76" HorizontalOptions="Center" />
+                    <Label Grid.Column="1" Text="Tallos rechazados" FontSize="12" TextColor="#8C6B76" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" x:Name="lblTotal" FontSize="22" FontAttributes="Bold" TextColor="#D9737F" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" Grid.Column="1" x:Name="lblTallos" FontSize="22" FontAttributes="Bold" TextColor="#D9737F" HorizontalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Label x:Name="lblVacio" Text="No hay bonches rechazados" TextColor="#8C6B76" HorizontalOptions="Center" />
+
+            <CollectionView x:Name="RechazosCollectionView" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,3" Padding="12,8" BackgroundColor="White" Stroke="#F6D5DF"
+                                StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+                                <Label Text="{Binding VariedadNombre}" FontAttributes="Bold" TextColor="#6B3A4A" />
+                                <Label Grid.Column="1" Text="{Binding CodigoEtiqueta}" FontAttributes="Bold" TextColor="#A88BC4" />
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Detalle}" FontSize="12" TextColor="#8C6B76" />
+                                <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Medidas}" FontSize="12" TextColor="#8C6B76" />
+                                <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding EstadoTexto}" FontSize="12" TextColor="#D9737F" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdVolver" Text="Volver" Clicked="cmdVolver_Clicked"
+                    BackgroundColor="#DCC8EC" Margin="0,0,0,20" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
